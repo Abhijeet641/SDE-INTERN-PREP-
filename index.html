@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDE Intern Bootcamp — Full-Stack Mastery Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e28;
+    --border: #2a2f3e;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --accent: #6c8fff;
+    --accent2: #4dffc8;
+    --accent3: #ff6b8a;
+    --accent4: #ffb347;
+    --code-bg: #0a0c12;
+    --tag-bg: #1e2436;
+    --sidebar-w: 270px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 0 2rem;
+  }
+
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-track { background: transparent; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .sidebar-header {
+    padding: 1.5rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+  .sidebar-header h1 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sidebar-header p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .nav-section { padding: 0.25rem 0; }
+  .nav-section-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.25rem 0.3rem;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 1.25rem;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-link:hover { color: var(--text); background: var(--bg3); }
+  .nav-link.active { color: var(--accent); border-left-color: var(--accent); background: rgba(108,143,255,0.07); }
+  .nav-num { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--muted); min-width: 18px; }
+
+  /* MAIN CONTENT */
+  #main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+    max-width: 900px;
+    padding: 3rem 3rem 6rem;
+  }
+
+  /* TOP HERO */
+  .hero {
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,143,255,0.15);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(108,143,255,0.3);
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 16px; color: var(--muted); max-width: 600px; line-height: 1.8; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .hero-tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 5rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.25;
+  }
+  h2 .accent { color: var(--accent); }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 2.5rem 0 1rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h3::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.5rem 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  p { margin-bottom: 1rem; color: #c5c9d6; }
+
+  /* CODE BLOCKS */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    position: relative;
+  }
+  pre::before {
+    content: attr(data-lang);
+    position: absolute;
+    top: 8px; right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #abb2bf;
+  }
+  pre code { background: none; padding: 0; }
+  p code, li code {
+    background: var(--tag-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    color: var(--accent2);
+    border: 1px solid var(--border);
+  }
+
+  /* Syntax highlight classes */
+  .kw { color: #c678dd; }
+  .fn { color: #61afef; }
+  .str { color: #98c379; }
+  .num { color: #d19a66; }
+  .cmt { color: #5c6370; font-style: italic; }
+  .cls { color: #e5c07b; }
+  .op { color: #56b6c2; }
+  .var { color: #e06c75; }
+
+  /* CALLOUTS */
+  .callout {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    border-left: 3px solid;
+    font-size: 14px;
+  }
+  .callout-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .callout p { margin: 0; font-size: 14px; }
+  .callout ul { padding-left: 1.2rem; }
+  .callout li { margin-bottom: 4px; color: inherit; }
+
+  .callout.important {
+    background: rgba(108,143,255,0.08);
+    border-color: var(--accent);
+  }
+  .callout.important .callout-title { color: var(--accent); }
+  .callout.important p, .callout.important li { color: #b0bcf0; }
+
+  .callout.mistake {
+    background: rgba(255,107,138,0.08);
+    border-color: var(--accent3);
+  }
+  .callout.mistake .callout-title { color: var(--accent3); }
+  .callout.mistake p, .callout.mistake li { color: #f0b0bb; }
+
+  .callout.tip {
+    background: rgba(77,255,200,0.07);
+    border-color: var(--accent2);
+  }
+  .callout.tip .callout-title { color: var(--accent2); }
+  .callout.tip p, .callout.tip li { color: #a0f0dc; }
+
+  .callout.warning {
+    background: rgba(255,179,71,0.08);
+    border-color: var(--accent4);
+  }
+  .callout.warning .callout-title { color: var(--accent4); }
+  .callout.warning p, .callout.warning li { color: #f0d0a0; }
+
+  /* INTERVIEW QUESTIONS */
+  .iq-list { list-style: none; padding: 0; }
+  .iq-list li {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: #c5c9d6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .iq-list li::before {
+    content: 'Q';
+    background: rgba(108,143,255,0.2);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 2px;
+  }
+
+  /* COMPARISON TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  td {
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    color: #c5c9d6;
+    vertical-align: top;
+  }
+  tr:hover td { background: var(--bg3); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 4px 0;
+    color: #c5c9d6;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+  }
+  .checklist li::before {
+    content: '✓';
+    color: var(--accent2);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* DAY PLAN CARDS */
+  .day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 1.5rem 0; }
+  .day-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .day-card:hover { border-color: var(--accent); }
+  .day-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .day-card h4 { font-size: 13px; color: var(--text); margin: 0 0 8px; text-transform: none; letter-spacing: 0; }
+  .day-card ul { padding-left: 1rem; }
+  .day-card li { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  /* SECTION PROGRESS */
+  .section-meta {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .meta-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px solid;
+  }
+  .meta-tag.level-core { background: rgba(108,143,255,0.1); color: var(--accent); border-color: rgba(108,143,255,0.3); }
+  .meta-tag.level-advanced { background: rgba(255,107,138,0.1); color: var(--accent3); border-color: rgba(255,107,138,0.3); }
+  .meta-tag.level-practical { background: rgba(77,255,200,0.1); color: var(--accent2); border-color: rgba(77,255,200,0.3); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #sidebar { transform: translateX(-100%); }
+    #main { margin-left: 0; padding: 1.5rem; }
+    h2 { font-size: 22px; }
+    .hero h1 { font-size: 28px; }
+  }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h1>SDE Intern Bootcamp</h1>
+    <p>Full-Stack Mastery Guide</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Getting Started</div>
+    <a class="nav-link active" onclick="scrollTo('hero')"><span class="nav-num">00</span> Overview</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Core Concepts</div>
+    <a class="nav-link" onclick="scrollTo('s1')"><span class="nav-num">01</span> JavaScript Deep Core</a>
+    <a class="nav-link" onclick="scrollTo('s2')"><span class="nav-num">02</span> Backend — Pure Node.js</a>
+    <a class="nav-link" onclick="scrollTo('s3')"><span class="nav-num">03</span> REST API Design</a>
+    <a class="nav-link" onclick="scrollTo('s4')"><span class="nav-num">04</span> Authentication</a>
+    <a class="nav-link" onclick="scrollTo('s5')"><span class="nav-num">05</span> Database Integration</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Frontend</div>
+    <a class="nav-link" onclick="scrollTo('s6')"><span class="nav-num">06</span> React Core + Advanced</a>
+    <a class="nav-link" onclick="scrollTo('s7')"><span class="nav-num">07</span> Next.js</a>
+    <a class="nav-link" onclick="scrollTo('s8')"><span class="nav-num">08</span> Frontend ↔ Backend</a>
+    <a class="nav-link" onclick="scrollTo('s9')"><span class="nav-num">09</span> TypeScript</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Senior Thinking</div>
+    <a class="nav-link" onclick="scrollTo('s10')"><span class="nav-num">10</span> Real-World Problems</a>
+    <a class="nav-link" onclick="scrollTo('s11')"><span class="nav-num">11</span> System Design Basics</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Practice</div>
+    <a class="nav-link" onclick="scrollTo('s12')"><span class="nav-num">12</span> Mini Projects</a>
+    <a class="nav-link" onclick="scrollTo('s13')"><span class="nav-num">13</span> Interview Prep (Top 40)</a>
+    <a class="nav-link" onclick="scrollTo('s14')"><span class="nav-num">14</span> 7-Day Crash Plan</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="hero-badge">SDE Intern Bootcamp · 2024</div>
+    <h1>From <span>Post-Beginner</span><br>to Interview-Ready</h1>
+    <p>A no-fluff, deeply practical guide to JavaScript, Node.js, React, APIs, Auth, Databases, TypeScript, and real-world SDE thinking. Built for startup engineers.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">JavaScript</span>
+      <span class="hero-tag">Node.js</span>
+      <span class="hero-tag">React</span>
+      <span class="hero-tag">Next.js</span>
+      <span class="hero-tag">TypeScript</span>
+      <span class="hero-tag">REST APIs</span>
+      <span class="hero-tag">JWT Auth</span>
+      <span class="hero-tag">MongoDB</span>
+      <span class="hero-tag">System Design</span>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 1 ==================== -->
+  <div class="section" id="s1">
+    <div class="section-label">Section 01</div>
+    <h2><span class="accent">JavaScript</span> Deep Core</h2>
+    <div class="section-meta">
+      <span class="meta-tag level-core">must know</span>
+      <span class="meta-tag level-advanced">interview heavy</span>
+    </div>
+
+    <p>JavaScript is the foundation of everything. If your JS is weak, your React/Node code will be fragile. These concepts appear in <em>every</em> senior interview.</p>
+
+    <!-- 1.1 Execution Context -->
+    <h3>1.1 Execution Context & Call Stack</h3>
+    <h4>What It Is</h4>
+    <p>Every time JS runs code, it creates an <strong>Execution Context</strong> — a container with: the code itself, a Variable Environment (where vars live), and a reference to the outer scope. There are two kinds: the <em>Global Execution Context</em> (created once) and <em>Function Execution Contexts</em> (created per call).</p>
+    <h4>Internal Working</h4>
+    <p>The JS engine runs in two phases per context: <strong>Creation Phase</strong> (variables are hoisted, functions stored fully) → <strong>Execution Phase</strong> (code runs line by line).</p>
+    <p>The <strong>Call Stack</strong> is a LIFO stack of execution contexts. When you call a function, a new context is pushed. When it returns, it pops.</p>
+    <pre data-lang="js"><code><span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">const</span> msg = <span class="str">`Hello, ${name}`</span>;
+  <span class="kw">return</span> msg;
+}
+
+<span class="fn">greet</span>(<span class="str">'Alice'</span>);
+
+<span class="cmt">// Call Stack trace:
+// 1. [Global EC] → greet('Alice') is called
+// 2. [greet EC] → msg is created, return value computed
+// 3. [greet EC] popped → back to [Global EC]</span></code></pre>
+
+    <div class="callout important">
+      <div class="callout-title">⚡ Most Important</div>
+      <p>Stack overflow happens when functions call themselves infinitely — the stack runs out of space. This is why recursion without a base case crashes your program.</p>
+    </div>
+
+    <!-- 1.2 Hoisting -->
+    <h3>1.2 Hoisting</h3>
+    <p>During the <em>creation phase</em>, JS moves variable and function declarations to the top of their scope. But only the declaration is hoisted — not the value.</p>
+    <pre data-lang="js"><code><span class="cmt">// What you write:</span>
+<span class="fn">console</span>.log(x); <span class="cmt">// undefined (NOT ReferenceError)</span>
+<span class="kw">var</span> x = <span class="num">5</span>;
+
+<span class="fn">sayHi</span>(); <span class="cmt">// Works! Function declarations are fully hoisted</span>
+<span class="kw">function</span> <span class="fn">sayHi</span>() { <span class="fn">console</span>.log(<span class="str">'Hi'</span>); }
+
+<span class="cmt">// What JS actually sees (mentally):</span>
+<span class="kw">var</span> x; <span class="cmt">// hoisted, value = undefined</span>
+<span class="kw">function</span> <span class="fn">sayHi</span>() { <span class="fn">console</span>.log(<span class="str">'Hi'</span>); } <span class="cmt">// fully hoisted</span>
+<span class="fn">console</span>.log(x);
+x = <span class="num">5</span>;
+<span class="fn">sayHi</span>();</code></pre>
+
+    <div class="callout mistake">
+      <div class="callout-title">❌ Common Mistake</div>
+      <p><code>let</code> and <code>const</code> are also hoisted BUT they are in the "Temporal Dead Zone" — accessing them before declaration throws ReferenceError. Never use <code>var</code> in modern code — it leaks out of blocks (only respects function scope).</p>
+    </div>
+
+    <!-- 1.3 Closures -->
+    <h3>1.3 Closures</h3>
+    <h4>What It Is</h4>
+    <p>A closure is when a function <em>remembers</em> the variables from the scope it was created in — even after that outer function has returned.</p>
+    <pre data-lang="js"><code><span class="kw">function</span> <span class="fn">makeCounter</span>() {
+  <span class="kw">let</span> count = <span class="num">0</span>; <span class="cmt">// This lives on after makeCounter() returns</span>
+  <span class="kw">return</span> {
+    increment: () <span class="op">=></span> <span class="op">++</span>count,
+    decrement: () <span class="op">=></span> <span class="op">--</span>count,
+    value:     () <span class="op">=></span> count
+  };
+}
+
+<span class="kw">const</span> counter = <span class="fn">makeCounter</span>();
+counter.<span class="fn">increment</span>(); <span class="cmt">// 1</span>
+counter.<span class="fn">increment</span>(); <span class="cmt">// 2</span>
+counter.<span class="fn">value</span>();    <span class="cmt">// 2</span>
+<span class="cmt">// 'count' is private — can't be accessed from outside</span></code></pre>
+
+    <h4>Real-World Use</h4>
+    <p>Closures power: module patterns, data privacy, memoization, React hooks (useState stores state via closures), event handlers that remember data.</p>
+
+    <div class="callout mistake">
+      <div class="callout-title">❌ The Classic Loop Bug</div>
+      <pre style="margin:0.5rem 0 0; background: #0a0c12;" data-lang="js"><code><span class="cmt">// Bug: all callbacks print 3</span>
+<span class="kw">for</span> (<span class="kw">var</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">3</span>; i++) {
+  <span class="fn">setTimeout</span>(() <span class="op">=></span> <span class="fn">console</span>.log(i), <span class="num">100</span>); <span class="cmt">// 3, 3, 3</span>
+}
+
+<span class="cmt">// Fix: use let (block scope creates new binding each iteration)</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">3</span>; i++) {
+  <span class="fn">setTimeout</span>(() <span class="op">=></span> <span class="fn">console</span>.log(i), <span class="num">100</span>); <span class="cmt">// 0, 1, 2</span>
+}</code></pre>
+    </div>
+
+    <!-- 1.4 Event Loop -->
+    <h3>1.4 Promises, async/await & the Event Loop</h3>
+    <h4>The Mental Model</h4>
+    <p>JavaScript is single-threaded. The Event Loop is how it handles async operations without blocking. Here's the order:</p>
+    <ol style="padding-left:1.5rem; color:#c5c9d6; margin-bottom:1rem;">
+      <li style="margin-bottom:6px"><strong>Call Stack</strong> — synchronous code runs first</li>
+      <li style="margin-bottom:6px"><strong>Microtask Queue</strong> — Promises, <code>queueMicrotask()</code> — runs after every task, before the next task</li>
+      <li style="margin-bottom:6px"><strong>Macrotask Queue</strong> — <code>setTimeout</code>, <code>setInterval</code>, I/O callbacks</li>
+    </ol>
+    <pre data-lang="js"><code><span class="fn">console</span>.log(<span class="str">'1'</span>);          <span class="cmt">// sync → runs first</span>
+
+<span class="fn">setTimeout</span>(() <span class="op">=></span> {
+  <span class="fn">console</span>.log(<span class="str">'2'</span>);       <span class="cmt">// macrotask → runs last</span>
+}, <span class="num">0</span>);
+
+Promise.<span class="fn">resolve</span>().<span class="fn">then</span>(() <span class="op">=></span> {
+  <span class="fn">console</span>.log(<span class="str">'3'</span>);       <span class="cmt">// microtask → runs before setTimeout</span>
+});
+
+<span class="fn">console</span>.log(<span class="str">'4'</span>);          <span class="cmt">// sync → runs second</span>
+
+<span class="cmt">// Output: 1, 4, 3, 2</span></code></pre>
+
+    <h4>async/await — the Clean Way</h4>
+    <p><code>async/await</code> is syntactic sugar over Promises. Under the hood, <code>await</code> pauses the function, registers the continuation as a microtask, and returns control to the event loop.</p>
+    <pre data-lang="js"><code><span class="cmt">// Callback hell (old way):</span>
+<span class="fn">getUser</span>(id, (user) <span class="op">=></span> {
+  <span class="fn">getPosts</span>(user.id, (posts) <span class="op">=></span> {
+    <span class="fn">getComments</span>(posts[<span class="num">0</span>].id, (comments) <span class="op">=></span> {
+      <span class="cmt">// Nested 3 levels deep... this is "callback hell"</span>
+    });
+  });
+});
+
+<span class="cmt">// Modern async/await (clean, readable):</span>
+<span class="kw">async function</span> <span class="fn">loadDashboard</span>(id) {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> user     = <span class="kw">await</span> <span class="fn">getUser</span>(id);
+    <span class="kw">const</span> posts    = <span class="kw">await</span> <span class="fn">getPosts</span>(user.id);
+    <span class="kw">const</span> comments = <span class="kw">await</span> <span class="fn">getComments</span>(posts[<span class="num">0</span>].id);
+    <span class="kw">return</span> { user, posts, comments };
+  } <span class="kw">catch</span> (err) {
+    <span class="fn">console</span>.error(<span class="str">'Dashboard load failed:'</span>, err);
+  }
+}
+
+<span class="cmt">// Run things in PARALLEL (don't await sequentially if not needed!):</span>
+<span class="kw">const</span> [user, settings] = <span class="kw">await</span> Promise.<span class="fn">all</span>([
+  <span class="fn">getUser</span>(id),
+  <span class="fn">getSettings</span>(id)
+]);</code></pre>
+
+    <div class="callout mistake">
+      <div class="callout-title">❌ Performance Mistake</div>
+      <p>Don't <code>await</code> things sequentially if they don't depend on each other. Two sequential awaits = 2x the wait time. Use <code>Promise.all()</code> to run them in parallel.</p>
+    </div>
+
+    <!-- 1.5 Debounce / Throttle -->
+    <h3>1.5 Debouncing & Throttling</h3>
+    <p>Both control how often a function runs. The difference: <strong>Debounce</strong> — waits until the user STOPS doing something, then fires once. <strong>Throttle</strong> — fires at most once every N ms, no matter how much activity there is.</p>
+    <pre data-lang="js"><code><span class="cmt">// DEBOUNCE — Search bar: only call API after user stops typing</span>
+<span class="kw">function</span> <span class="fn">debounce</span>(fn, delay) {
+  <span class="kw">let</span> timer;
+  <span class="kw">return</span> (<span class="op">...</span>args) <span class="op">=></span> {
+    <span class="fn">clearTimeout</span>(timer);
+    timer = <span class="fn">setTimeout</span>(() <span class="op">=></span> <span class="fn">fn</span>(<span class="op">...</span>args), delay);
+  };
+}
+
+<span class="kw">const</span> searchAPI = <span class="fn">debounce</span>((query) <span class="op">=></span> {
+  <span class="fn">fetch</span>(<span class="str">`/api/search?q=${query}`</span>);
+}, <span class="num">300</span>); <span class="cmt">// waits 300ms after last keystroke</span>
+
+<span class="cmt">// THROTTLE — Window scroll: run at most once per 100ms</span>
+<span class="kw">function</span> <span class="fn">throttle</span>(fn, limit) {
+  <span class="kw">let</span> lastRun = <span class="num">0</span>;
+  <span class="kw">return</span> (<span class="op">...</span>args) <span class="op">=></span> {
+    <span class="kw">const</span> now = Date.<span class="fn">now</span>();
+    <span class="kw">if</span> (now <span class="op">-</span> lastRun <span class="op">>=</span> limit) {
+      lastRun = now;
+      <span class="kw">return</span> <span class="fn">fn</span>(<span class="op">...</span>args);
+    }
+  };
+}
+
+window.<span class="fn">addEventListener</span>(<span class="str">'scroll'</span>, <span class="fn">throttle</span>(updateScrollBar, <span class="num">100</span>));</code></pre>
+
+    <!-- 1.6 this keyword -->
+    <h3>1.6 The <code>this</code> Keyword & Prototypes</h3>
+    <p><code>this</code> refers to the object that is currently calling the function. The value depends entirely on <em>how</em> the function is called, not where it's defined.</p>
+    <pre data-lang="js"><code><span class="kw">const</span> user = {
+  name: <span class="str">'Alice'</span>,
+  <span class="fn">greet</span>() {
+    <span class="fn">console</span>.log(<span class="str">`Hi, I'm ${this.name}`</span>); <span class="cmt">// 'this' = user</span>
+  }
+};
+user.<span class="fn">greet</span>(); <span class="cmt">// "Hi, I'm Alice"</span>
+
+<span class="kw">const</span> fn = user.greet;
+<span class="fn">fn</span>(); <span class="cmt">// "Hi, I'm undefined" — lost 'this' context!</span>
+
+<span class="cmt">// Fix 1: bind()</span>
+<span class="kw">const</span> bound = user.greet.<span class="fn">bind</span>(user);
+<span class="fn">bound</span>(); <span class="cmt">// works</span>
+
+<span class="cmt">// Arrow functions DON'T have their own 'this'</span>
+<span class="cmt">// They inherit 'this' from the surrounding context</span>
+<span class="kw">const</span> timer = {
+  count: <span class="num">0</span>,
+  <span class="fn">start</span>() {
+    <span class="fn">setInterval</span>(() <span class="op">=></span> {        <span class="cmt">// arrow fn: 'this' = timer</span>
+      this.count<span class="op">++</span>;
+    }, <span class="num">1000</span>);
+  }
+};</code></pre>
+
+    <h4>Prototype Chain</h4>
+    <pre data-lang="js"><code><span class="cmt">// Every object has a prototype chain</span>
+<span class="kw">const</span> animal = {
+  <span class="fn">breathe</span>() { <span class="kw">return</span> <span class="str">'breathing'</span>; }
+};
+
+<span class="kw">const</span> dog = Object.<span class="fn">create</span>(animal);
+dog.name = <span class="str">'Rex'</span>;
+
+dog.<span class="fn">breathe</span>(); <span class="cmt">// Found on prototype → 'breathing'</span>
+
+<span class="cmt">// Class syntax is just prototype sugar:</span>
+<span class="kw">class</span> <span class="cls">Animal</span> {
+  <span class="fn">constructor</span>(name) { this.name = name; }
+  <span class="fn">breathe</span>() { <span class="kw">return</span> <span class="str">`${this.name} breathes`</span>; }
+}
+
+<span class="kw">class</span> <span class="cls">Dog</span> <span class="kw">extends</span> <span class="cls">Animal</span> {
+  <span class="fn">bark</span>() { <span class="kw">return</span> <span class="str">'Woof!'</span>; }
+}
+
+<span class="kw">const</span> rex = <span class="kw">new</span> <span class="cls">Dog</span>(<span class="str">'Rex'</span>);
+rex.<span class="fn">breathe</span>(); <span class="cmt">// Walks up prototype chain</span></code></pre>
+
+    <h4>Interview Questions — JS Core</h4>
+    <ul class="iq-list">
+      <li>What is the difference between <code>var</code>, <code>let</code>, and <code>const</code>? Why should you avoid <code>var</code>?</li>
+      <li>Explain the event loop. What runs first — Promise or setTimeout?</li>
+      <li>What is a closure? Write a counter using closures.</li>
+      <li>What is the output: <code>console.log(typeof null)</code>? Why?</li>
+      <li>Explain debounce. When would you use throttle instead?</li>
+      <li>How does <code>this</code> behave in arrow functions vs regular functions?</li>
+      <li>What is Promise.all() vs Promise.allSettled()?</li>
+      <li>Explain the Temporal Dead Zone.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 2 ==================== -->
+  <div class="section" id="s2">
+    <div class="section-label">Section 02</div>
+    <h2>Backend — <span class="accent">Pure Node.js</span></h2>
+    <div class="section-meta">
+      <span class="meta-tag level-core">no express</span>
+      <span class="meta-tag level-practical">build it</span>
+    </div>
+
+    <p>Most tutorials jump to Express immediately. Understanding the raw <code>http</code> module reveals exactly what Express does for you — and makes you a much stronger backend engineer.</p>
+
+    <h3>2.1 How Node.js HTTP Server Works</h3>
+    <p>Node.js uses the <strong>libuv</strong> library for its event loop. When a request comes in, libuv picks it up from the OS, creates a Node.js request/response object pair, and fires your callback — all without blocking other requests.</p>
+
+    <pre data-lang="js"><code><span class="cmt">// file: server.js</span>
+<span class="kw">const</span> http = <span class="fn">require</span>(<span class="str">'http'</span>);
+
+<span class="kw">const</span> server = http.<span class="fn">createServer</span>((req, res) <span class="op">=></span> {
+  <span class="cmt">// req = IncomingMessage (readable stream)</span>
+  <span class="cmt">// res = ServerResponse (writable stream)</span>
+  res.<span class="fn">writeHead</span>(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+  res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>({ message: <span class="str">'Hello World'</span> }));
+});
+
+server.<span class="fn">listen</span>(<span class="num">3000</span>, () <span class="op">=></span> {
+  <span class="fn">console</span>.log(<span class="str">'Server running on port 3000'</span>);
+});</code></pre>
+
+    <h3>2.2 Building a Router from Scratch</h3>
+    <p>Express routes are just <code>if</code> statements on <code>req.method</code> and <code>req.url</code>. Here's how to build your own:</p>
+    <pre data-lang="js"><code><span class="cmt">// utils/parseBody.js — reads streaming request data</span>
+<span class="kw">function</span> <span class="fn">parseBody</span>(req) {
+  <span class="kw">return new</span> Promise((resolve, reject) <span class="op">=></span> {
+    <span class="kw">let</span> body = <span class="str">''</span>;
+    req.<span class="fn">on</span>(<span class="str">'data'</span>, chunk <span class="op">=></span> body <span class="op">+=</span> chunk);
+    req.<span class="fn">on</span>(<span class="str">'end'</span>, () <span class="op">=></span> {
+      <span class="kw">try</span> { resolve(JSON.<span class="fn">parse</span>(body || <span class="str">'{}'</span>)); }
+      <span class="kw">catch</span> { resolve({}); }
+    });
+    req.<span class="fn">on</span>(<span class="str">'error'</span>, reject);
+  });
+}
+
+<span class="cmt">// router.js — a minimal Express-like router</span>
+<span class="kw">class</span> <span class="cls">Router</span> {
+  <span class="fn">constructor</span>() {
+    this.routes = [];
+  }
+
+  <span class="fn">add</span>(method, path, handler) {
+    this.routes.<span class="fn">push</span>({ method, path, handler });
+  }
+
+  <span class="fn">get</span>(path, handler)    { this.<span class="fn">add</span>(<span class="str">'GET'</span>, path, handler); }
+  <span class="fn">post</span>(path, handler)   { this.<span class="fn">add</span>(<span class="str">'POST'</span>, path, handler); }
+  <span class="fn">put</span>(path, handler)    { this.<span class="fn">add</span>(<span class="str">'PUT'</span>, path, handler); }
+  <span class="fn">delete</span>(path, handler) { this.<span class="fn">add</span>(<span class="str">'DELETE'</span>, path, handler); }
+
+  <span class="kw">async</span> <span class="fn">handle</span>(req, res) {
+    <span class="kw">const</span> url = <span class="kw">new</span> <span class="cls">URL</span>(req.url, <span class="str">`http://localhost`</span>);
+    <span class="kw">const</span> pathname = url.pathname;
+
+    <span class="cmt">// Parse body for non-GET methods</span>
+    <span class="kw">if</span> (req.method <span class="op">!==</span> <span class="str">'GET'</span>) {
+      req.body = <span class="kw">await</span> <span class="fn">parseBody</span>(req);
+    }
+    req.query = Object.<span class="fn">fromEntries</span>(url.searchParams);
+
+    <span class="kw">const</span> route = this.routes.<span class="fn">find</span>(r <span class="op">=></span>
+      r.method <span class="op">===</span> req.method <span class="op">&&</span> r.path <span class="op">===</span> pathname
+    );
+
+    <span class="kw">if</span> (route) {
+      <span class="kw">await</span> route.<span class="fn">handler</span>(req, res);
+    } <span class="kw">else</span> {
+      res.<span class="fn">writeHead</span>(<span class="num">404</span>);
+      res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>({ error: <span class="str">'Route not found'</span> }));
+    }
+  }
+}
+
+<span class="kw">module</span>.exports = Router;</code></pre>
+
+    <pre data-lang="js"><code><span class="cmt">// server.js — full working example</span>
+<span class="kw">const</span> http   = <span class="fn">require</span>(<span class="str">'http'</span>);
+<span class="kw">const</span> Router = <span class="fn">require</span>(<span class="str">'./router'</span>);
+
+<span class="kw">const</span> router = <span class="kw">new</span> <span class="cls">Router</span>();
+
+<span class="kw">const</span> users = []; <span class="cmt">// In-memory store</span>
+
+router.<span class="fn">get</span>(<span class="str">'/api/users'</span>, (req, res) <span class="op">=></span> {
+  res.<span class="fn">writeHead</span>(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+  res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>(users));
+});
+
+router.<span class="fn">post</span>(<span class="str">'/api/users'</span>, (req, res) <span class="op">=></span> {
+  <span class="kw">const</span> { name, email } = req.body;
+  <span class="kw">if</span> (<span class="op">!</span>name <span class="op">||</span> <span class="op">!</span>email) {
+    res.<span class="fn">writeHead</span>(<span class="num">400</span>);
+    <span class="kw">return</span> res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>({ error: <span class="str">'Name and email required'</span> }));
+  }
+  <span class="kw">const</span> user = { id: Date.<span class="fn">now</span>(), name, email };
+  users.<span class="fn">push</span>(user);
+  res.<span class="fn">writeHead</span>(<span class="num">201</span>);
+  res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>(user));
+});
+
+http.<span class="fn">createServer</span>((req, res) <span class="op">=></span> router.<span class="fn">handle</span>(req, res)).<span class="fn">listen</span>(<span class="num">3000</span>);</code></pre>
+
+    <h3>2.3 Writing Middleware Manually</h3>
+    <p>Middleware is just a function that runs before your route handler. It can check auth, log requests, parse bodies, etc.</p>
+    <pre data-lang="js"><code><span class="cmt">// Middleware pattern: (req, res, next) => void</span>
+<span class="kw">function</span> <span class="fn">logger</span>(req, res, next) {
+  <span class="fn">console</span>.log(<span class="str">`${req.method} ${req.url} — ${new Date().toISOString()}`</span>);
+  <span class="fn">next</span>(); <span class="cmt">// pass control to next middleware/handler</span>
+}
+
+<span class="kw">function</span> <span class="fn">authenticate</span>(req, res, next) {
+  <span class="kw">const</span> token = req.headers.authorization<span class="op">?.</span><span class="fn">split</span>(<span class="str">' '</span>)[<span class="num">1</span>];
+  <span class="kw">if</span> (<span class="op">!</span>token) {
+    res.<span class="fn">writeHead</span>(<span class="num">401</span>);
+    <span class="kw">return</span> res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>({ error: <span class="str">'No token'</span> }));
+  }
+  req.user = <span class="fn">verifyToken</span>(token); <span class="cmt">// decode JWT</span>
+  <span class="fn">next</span>();
+}
+
+<span class="cmt">// Chain middleware: logger → auth → handler</span>
+<span class="kw">async function</span> <span class="fn">runMiddleware</span>(middlewares, req, res) {
+  <span class="kw">let</span> i = <span class="num">0</span>;
+  <span class="kw">const</span> <span class="fn">next</span> = () <span class="op">=></span> middlewares[i<span class="op">++</span>]<span class="op">?.</span>(req, res, next);
+  <span class="fn">next</span>();
+}</code></pre>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 Real-World Insight</div>
+      <p>This is literally what Express does. <code>app.use()</code> pushes middleware functions into an array and chains them with <code>next()</code>. Knowing this makes you dangerous in interviews.</p>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3 ==================== -->
+  <div class="section" id="s3">
+    <div class="section-label">Section 03</div>
+    <h2>REST API <span class="accent">Design</span></h2>
+    <div class="section-meta">
+      <span class="meta-tag level-core">industry standard</span>
+    </div>
+
+    <h3>3.1 Resource-Based URL Design</h3>
+    <p>REST = Representational State Transfer. Resources are nouns. HTTP methods are verbs.</p>
+
+    <table>
+      <tr><th>Method</th><th>URL</th><th>Action</th><th>Status</th></tr>
+      <tr><td><code>GET</code></td><td><code>/api/users</code></td><td>List all users</td><td>200</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/users</code></td><td>Create user</td><td>201</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/users/:id</code></td><td>Get single user</td><td>200</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/api/users/:id</code></td><td>Replace user (full)</td><td>200</td></tr>
+      <tr><td><code>PATCH</code></td><td><code>/api/users/:id</code></td><td>Update user (partial)</td><td>200</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/api/users/:id</code></td><td>Delete user</td><td>204</td></tr>
+    </table>
+
+    <h3>3.2 Good vs Bad API Design</h3>
+
+    <table>
+      <tr><th>Bad ❌</th><th>Good ✅</th><th>Why</th></tr>
+      <tr><td><code>/getUsers</code></td><td><code>/users</code></td><td>URLs are nouns, not verbs</td></tr>
+      <tr><td><code>/deleteUser?id=5</code></td><td><code>DELETE /users/5</code></td><td>Use HTTP method for action</td></tr>
+      <tr><td><code>/user/getAllPosts</code></td><td><code>/users/5/posts</code></td><td>Nested resources</td></tr>
+      <tr><td>Return 200 for errors</td><td>Return 400/404/500</td><td>Status codes carry meaning</td></tr>
+      <tr><td>No versioning</td><td><code>/api/v1/users</code></td><td>Safe to evolve API</td></tr>
+    </table>
+
+    <h3>3.3 Error Handling — Consistent Format</h3>
+    <pre data-lang="js"><code><span class="cmt">// Always return consistent error shape:</span>
+<span class="kw">function</span> <span class="fn">sendError</span>(res, statusCode, message, details = null) {
+  res.<span class="fn">writeHead</span>(statusCode, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+  res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>({
+    success: <span class="kw">false</span>,
+    error: { message, details, code: statusCode }
+  }));
+}
+
+<span class="fn">sendError</span>(res, <span class="num">400</span>, <span class="str">'Validation failed'</span>, { field: <span class="str">'email'</span> });
+<span class="fn">sendError</span>(res, <span class="num">401</span>, <span class="str">'Unauthorized'</span>);
+<span class="fn">sendError</span>(res, <span class="num">404</span>, <span class="str">'User not found'</span>);
+<span class="fn">sendError</span>(res, <span class="num">500</span>, <span class="str">'Internal server error'</span>);</code></pre>
+
+    <div class="callout important">
+      <div class="callout-title">⚡ Status Code Cheatsheet</div>
+      <ul>
+        <li><code>200</code> — OK (GET success)</li>
+        <li><code>201</code> — Created (POST success)</li>
+        <li><code>204</code> — No Content (DELETE success)</li>
+        <li><code>400</code> — Bad Request (client sent invalid data)</li>
+        <li><code>401</code> — Unauthorized (not logged in)</li>
+        <li><code>403</code> — Forbidden (logged in but no permission)</li>
+        <li><code>404</code> — Not Found</li>
+        <li><code>409</code> — Conflict (e.g., email already exists)</li>
+        <li><code>500</code> — Internal Server Error</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4 ==================== -->
+  <div class="section" id="s4">
+    <div class="section-label">Section 04</div>
+    <h2>Authentication — <span class="accent">JWT Deep Dive</span></h2>
+    <div class="section-meta">
+      <span class="meta-tag level-advanced">critical</span>
+      <span class="meta-tag level-practical">implement it</span>
+    </div>
+
+    <h3>4.1 JWT Lifecycle</h3>
+    <p>A JWT (JSON Web Token) has 3 parts: <code>Header.Payload.Signature</code>. Each part is base64url encoded. The signature is created by hashing the header+payload with a secret key.</p>
+    <pre data-lang="js"><code><span class="cmt">// JWT structure breakdown:</span>
+<span class="cmt">// eyJhbGciOiJIUzI1NiJ9  (Header: {"alg":"HS256"})</span>
+<span class="cmt">// .eyJ1c2VySWQiOjF9      (Payload: {"userId":1,"exp":...})</span>
+<span class="cmt">// .SflKxwRJSMeKKF2QT4fw  (Signature)</span>
+
+<span class="cmt">// The server VERIFIES by re-computing the signature</span>
+<span class="cmt">// If it matches → token is valid and untampered</span>
+<span class="cmt">// The secret key NEVER leaves the server</span></code></pre>
+
+    <h3>4.2 Access Token vs Refresh Token</h3>
+    <table>
+      <tr><th></th><th>Access Token</th><th>Refresh Token</th></tr>
+      <tr><td>Lifetime</td><td>Short (15 min)</td><td>Long (7–30 days)</td></tr>
+      <tr><td>Stored in</td><td>Memory (JS variable)</td><td>httpOnly cookie</td></tr>
+      <tr><td>Sent with</td><td>Every API request header</td><td>Only to /auth/refresh</td></tr>
+      <tr><td>If stolen</td><td>Attacker has 15 min</td><td>Can be invalidated in DB</td></tr>
+    </table>
+
+    <h3>4.3 Full Login System Implementation</h3>
+    <pre data-lang="js"><code><span class="cmt">// auth.js — JWT helpers</span>
+<span class="kw">const</span> crypto = <span class="fn">require</span>(<span class="str">'crypto'</span>);
+
+<span class="kw">const</span> SECRET = process.env.JWT_SECRET;
+
+<span class="kw">function</span> <span class="fn">base64url</span>(input) {
+  <span class="kw">return</span> Buffer.<span class="fn">from</span>(input).<span class="fn">toString</span>(<span class="str">'base64'</span>)
+    .<span class="fn">replace</span>(<span class="op">/=/g</span>, <span class="str">''</span>).<span class="fn">replace</span>(<span class="op">/\+/g</span>, <span class="str">'-'</span>).<span class="fn">replace</span>(<span class="op">/\//g</span>, <span class="str">'_'</span>);
+}
+
+<span class="kw">function</span> <span class="fn">signJWT</span>(payload, expiresIn = <span class="num">900</span>) { <span class="cmt">// 900s = 15 min</span>
+  <span class="kw">const</span> header  = <span class="fn">base64url</span>(JSON.<span class="fn">stringify</span>({ alg: <span class="str">'HS256'</span>, typ: <span class="str">'JWT'</span> }));
+  <span class="kw">const</span> body    = <span class="fn">base64url</span>(JSON.<span class="fn">stringify</span>({
+    ...payload,
+    exp: Math.<span class="fn">floor</span>(Date.<span class="fn">now</span>() / <span class="num">1000</span>) + expiresIn
+  }));
+  <span class="kw">const</span> sig = crypto.<span class="fn">createHmac</span>(<span class="str">'sha256'</span>, SECRET)
+    .<span class="fn">update</span>(<span class="str">`${header}.${body}`</span>).<span class="fn">digest</span>(<span class="str">'base64url'</span>);
+  <span class="kw">return</span> <span class="str">`${header}.${body}.${sig}`</span>;
+}
+
+<span class="kw">function</span> <span class="fn">verifyJWT</span>(token) {
+  <span class="kw">const</span> [header, body, sig] = token.<span class="fn">split</span>(<span class="str">'.'</span>);
+  <span class="kw">const</span> expected = crypto.<span class="fn">createHmac</span>(<span class="str">'sha256'</span>, SECRET)
+    .<span class="fn">update</span>(<span class="str">`${header}.${body}`</span>).<span class="fn">digest</span>(<span class="str">'base64url'</span>);
+  <span class="kw">if</span> (sig <span class="op">!==</span> expected) <span class="kw">throw new</span> Error(<span class="str">'Invalid signature'</span>);
+  <span class="kw">const</span> payload = JSON.<span class="fn">parse</span>(Buffer.<span class="fn">from</span>(body, <span class="str">'base64url'</span>).<span class="fn">toString</span>());
+  <span class="kw">if</span> (payload.exp <span class="op">&lt;</span> Date.<span class="fn">now</span>() / <span class="num">1000</span>) <span class="kw">throw new</span> Error(<span class="str">'Token expired'</span>);
+  <span class="kw">return</span> payload;
+}
+
+module.exports = { signJWT, verifyJWT };</code></pre>
+
+    <pre data-lang="js"><code><span class="cmt">// routes/auth.js — login handler</span>
+<span class="kw">const</span> bcrypt = <span class="fn">require</span>(<span class="str">'bcrypt'</span>);
+<span class="kw">const</span> { signJWT } = <span class="fn">require</span>(<span class="str">'./auth'</span>);
+
+<span class="kw">async function</span> <span class="fn">login</span>(req, res) {
+  <span class="kw">const</span> { email, password } = req.body;
+
+  <span class="kw">const</span> user = <span class="kw">await</span> db.<span class="fn">findUserByEmail</span>(email);
+  <span class="kw">if</span> (<span class="op">!</span>user) <span class="kw">return</span> <span class="fn">sendError</span>(res, <span class="num">401</span>, <span class="str">'Invalid credentials'</span>);
+
+  <span class="kw">const</span> valid = <span class="kw">await</span> bcrypt.<span class="fn">compare</span>(password, user.passwordHash);
+  <span class="kw">if</span> (<span class="op">!</span>valid) <span class="kw">return</span> <span class="fn">sendError</span>(res, <span class="num">401</span>, <span class="str">'Invalid credentials'</span>);
+
+  <span class="kw">const</span> accessToken  = <span class="fn">signJWT</span>({ userId: user.id }, <span class="num">900</span>);      <span class="cmt">// 15 min</span>
+  <span class="kw">const</span> refreshToken = <span class="fn">signJWT</span>({ userId: user.id }, <span class="num">604800</span>); <span class="cmt">// 7 days</span>
+
+  <span class="cmt">// Store refresh token in DB (so we can invalidate it)</span>
+  <span class="kw">await</span> db.<span class="fn">saveRefreshToken</span>(user.id, refreshToken);
+
+  <span class="cmt">// Send refresh token as httpOnly cookie (JS can't read it)</span>
+  res.<span class="fn">setHeader</span>(<span class="str">'Set-Cookie'</span>,
+    <span class="str">`refreshToken=${refreshToken}; HttpOnly; Secure; SameSite=Strict; Path=/auth/refresh`</span>
+  );
+
+  res.<span class="fn">writeHead</span>(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+  res.<span class="fn">end</span>(JSON.<span class="fn">stringify</span>({ accessToken, user: { id: user.id, email } }));
+}</code></pre>
+
+    <h3>4.4 CORS — Cross-Origin Resource Sharing</h3>
+    <p>When your frontend (localhost:3000) calls your backend (localhost:8000), the browser blocks it by default. CORS headers tell the browser it's allowed.</p>
+    <pre data-lang="js"><code><span class="kw">function</span> <span class="fn">setCORSHeaders</span>(req, res) {
+  <span class="kw">const</span> allowedOrigins = [<span class="str">'https://myapp.com'</span>, <span class="str">'http://localhost:3000'</span>];
+  <span class="kw">const</span> origin = req.headers.origin;
+
+  <span class="kw">if</span> (allowedOrigins.<span class="fn">includes</span>(origin)) {
+    res.<span class="fn">setHeader</span>(<span class="str">'Access-Control-Allow-Origin'</span>, origin);
+  }
+  res.<span class="fn">setHeader</span>(<span class="str">'Access-Control-Allow-Methods'</span>, <span class="str">'GET,POST,PUT,DELETE,OPTIONS'</span>);
+  res.<span class="fn">setHeader</span>(<span class="str">'Access-Control-Allow-Headers'</span>, <span class="str">'Content-Type, Authorization'</span>);
+  res.<span class="fn">setHeader</span>(<span class="str">'Access-Control-Allow-Credentials'</span>, <span class="str">'true'</span>); <span class="cmt">// for cookies</span>
+
+  <span class="cmt">// Preflight OPTIONS request — browser asks "is this safe?"</span>
+  <span class="kw">if</span> (req.method <span class="op">===</span> <span class="str">'OPTIONS'</span>) {
+    res.<span class="fn">writeHead</span>(<span class="num">204</span>);
+    res.<span class="fn">end</span>();
+    <span class="kw">return true</span>;
+  }
+  <span class="kw">return false</span>;
+}</code></pre>
+
+    <div class="callout mistake">
+      <div class="callout-title">❌ Security Mistake</div>
+      <p>Never set <code>Access-Control-Allow-Origin: *</code> on an API that uses cookies or Authorization headers. The browser will refuse to send credentials with wildcard origins. Always whitelist specific origins.</p>
+    </div>
+
+    <h4>Interview Questions — Auth</h4>
+    <ul class="iq-list">
+      <li>Why store refresh tokens in DB but not access tokens?</li>
+      <li>What is the difference between httpOnly cookie and localStorage for storing tokens?</li>
+      <li>What is a CSRF attack? How does SameSite=Strict prevent it?</li>
+      <li>How do you handle logout across multiple devices?</li>
+      <li>Explain the JWT signature verification process.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 5 ==================== -->
+  <div class="section" id="s5">
+    <div class="section-label">Section 05</div>
+    <h2>Database <span class="accent">Integration</span></h2>
+    <div class="section-meta">
+      <span class="meta-tag level-practical">mongodb + mysql</span>
+    </div>
+
+    <h3>5.1 SQL vs NoSQL — Practical Difference</h3>
+    <table>
+      <tr><th></th><th>SQL (MySQL/Postgres)</th><th>NoSQL (MongoDB)</th></tr>
+      <tr><td>Structure</td><td>Rigid schema (tables)</td><td>Flexible (documents)</td></tr>
+      <tr><td>Relations</td><td>JOINs across tables</td><td>Embed or reference</td></tr>
+      <tr><td>Scaling</td><td>Vertical (bigger server)</td><td>Horizontal (more servers)</td></tr>
+      <tr><td>Use when</td><td>Complex relations, transactions</td><td>Flexible data, fast iteration</td></tr>
+      <tr><td>Example</td><td>Banking, e-commerce orders</td><td>User profiles, social feeds</td></tr>
+    </table>
+
+    <h3>5.2 MongoDB with Node.js — User CRUD</h3>
+    <pre data-lang="js"><code><span class="cmt">// db.js — MongoDB connection</span>
+<span class="kw">const</span> { MongoClient } = <span class="fn">require</span>(<span class="str">'mongodb'</span>);
+
+<span class="kw">let</span> db;
+
+<span class="kw">async function</span> <span class="fn">connect</span>() {
+  <span class="kw">const</span> client = <span class="kw">await</span> MongoClient.<span class="fn">connect</span>(process.env.MONGO_URI);
+  db = client.<span class="fn">db</span>(<span class="str">'myapp'</span>);
+  <span class="fn">console</span>.log(<span class="str">'MongoDB connected'</span>);
+}
+
+<span class="kw">function</span> <span class="fn">getDB</span>() { <span class="kw">return</span> db; }
+
+module.exports = { connect, getDB };</code></pre>
+
+    <pre data-lang="js"><code><span class="cmt">// models/User.js</span>
+<span class="kw">const</span> bcrypt = <span class="fn">require</span>(<span class="str">'bcrypt'</span>);
+<span class="kw">const</span> { getDB } = <span class="fn">require</span>(<span class="str">'../db'</span>);
+
+<span class="kw">class</span> <span class="cls">UserModel</span> {
+  <span class="fn">collection</span>() {
+    <span class="kw">return</span> <span class="fn">getDB</span>().<span class="fn">collection</span>(<span class="str">'users'</span>);
+  }
+
+  <span class="kw">async</span> <span class="fn">create</span>({ name, email, password }) {
+    <span class="kw">const</span> exists = <span class="kw">await</span> this.<span class="fn">collection</span>().<span class="fn">findOne</span>({ email });
+    <span class="kw">if</span> (exists) <span class="kw">throw new</span> Error(<span class="str">'Email already exists'</span>);
+
+    <span class="kw">const</span> passwordHash = <span class="kw">await</span> bcrypt.<span class="fn">hash</span>(password, <span class="num">12</span>);
+    <span class="kw">const</span> user = {
+      name, email, passwordHash,
+      createdAt: <span class="kw">new</span> Date(),
+      role: <span class="str">'user'</span>
+    };
+    <span class="kw">const</span> result = <span class="kw">await</span> this.<span class="fn">collection</span>().<span class="fn">insertOne</span>(user);
+    <span class="kw">return</span> { ...user, _id: result.insertedId };
+  }
+
+  <span class="kw">async</span> <span class="fn">findByEmail</span>(email) {
+    <span class="kw">return</span> this.<span class="fn">collection</span>().<span class="fn">findOne</span>({ email });
+  }
+
+  <span class="kw">async</span> <span class="fn">findById</span>(id) {
+    <span class="kw">return</span> this.<span class="fn">collection</span>().<span class="fn">findOne</span>({ _id: <span class="kw">new</span> ObjectId(id) });
+  }
+}
+
+module.exports = <span class="kw">new</span> <span class="cls">UserModel</span>();</code></pre>
+
+    <h3>5.3 Indexing — Why It Matters</h3>
+    <p>Without an index, every query does a <strong>full collection scan</strong> — it checks every document. With an index, MongoDB uses a B-tree data structure to find matches in O(log n) time.</p>
+    <pre data-lang="js"><code><span class="cmt">// Always index fields you search/sort on frequently:</span>
+<span class="kw">await</span> db.<span class="fn">collection</span>(<span class="str">'users'</span>).<span class="fn">createIndex</span>({ email: <span class="num">1</span> }, { unique: <span class="kw">true</span> });
+<span class="kw">await</span> db.<span class="fn">collection</span>(<span class="str">'posts'</span>).<span class="fn">createIndex</span>({ userId: <span class="num">1</span>, createdAt: <span class="op">-</span><span class="num">1</span> });
+
+<span class="cmt">// Without index on email: O(n) — scans all 1M users</span>
+<span class="cmt">// With index on email:    O(log n) — milliseconds</span></code></pre>
+
+    <div class="callout warning">
+      <div class="callout-title">⚠️ Don't Over-Index</div>
+      <p>Every index slows down writes (inserts/updates) because the index must be updated. Index only what you actually query. Use MongoDB's <code>explain()</code> to check if your queries are using indexes.</p>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 6 ==================== -->
+  <div class="section" id="s6">
+    <div class="section-label">Section 06</div>
+    <h2>React — <span class="accent">Core + Advanced</span></h2>
+    <div class="section-meta">
+      <span class="meta-tag level-core">hooks depth</span>
+      <span class="meta-tag level-advanced">performance</span>
+    </div>
+
+    <h3>6.1 useState & useEffect — With Cleanup</h3>
+    <p>React is a state machine. When state changes, React re-renders the component. <code>useEffect</code> handles side effects — fetching data, subscriptions, timers.</p>
+    <pre data-lang="js"><code><span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">UserProfile</span>({ userId }) {
+  <span class="kw">const</span> [user, setUser]       = <span class="fn">useState</span>(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(() <span class="op">=></span> {
+    <span class="kw">let</span> cancelled = <span class="kw">false</span>; <span class="cmt">// Race condition fix</span>
+
+    <span class="kw">async function</span> <span class="fn">fetchUser</span>() {
+      <span class="kw">try</span> {
+        setLoading(<span class="kw">true</span>);
+        <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/api/users/${userId}`</span>);
+        <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+        <span class="kw">if</span> (<span class="op">!</span>cancelled) <span class="fn">setUser</span>(data); <span class="cmt">// Only update if still mounted</span>
+      } <span class="kw">catch</span> (err) {
+        <span class="kw">if</span> (<span class="op">!</span>cancelled) <span class="fn">setError</span>(err.message);
+      } <span class="kw">finally</span> {
+        <span class="kw">if</span> (<span class="op">!</span>cancelled) <span class="fn">setLoading</span>(<span class="kw">false</span>);
+      }
+    }
+
+    <span class="fn">fetchUser</span>();
+
+    <span class="kw">return</span> () <span class="op">=></span> { cancelled = <span class="kw">true</span>; }; <span class="cmt">// Cleanup: prevent memory leak</span>
+  }, [userId]); <span class="cmt">// Re-run when userId changes</span>
+
+  <span class="kw">if</span> (loading) <span class="kw">return</span> <span class="op">&lt;</span>div<span class="op">&gt;</span>Loading...<span class="op">&lt;/</span>div<span class="op">&gt;</span>;
+  <span class="kw">if</span> (error)   <span class="kw">return</span> <span class="op">&lt;</span>div<span class="op">&gt;</span>Error: {error}<span class="op">&lt;/</span>div<span class="op">&gt;</span>;
+  <span class="kw">return</span> <span class="op">&lt;</span>div<span class="op">&gt;</span>{user?.name}<span class="op">&lt;/</span>div<span class="op">&gt;</span>;
+}</code></pre>
+
+    <h3>6.2 useCallback & useMemo — When to Use</h3>
+    <p>These hooks memoize values/functions to prevent unnecessary re-renders. <strong>Don't use them everywhere</strong> — they have overhead.</p>
+    <pre data-lang="js"><code><span class="cmt">// useMemo — cache expensive computation</span>
+<span class="kw">const</span> sortedUsers = <span class="fn">useMemo</span>(() <span class="op">=></span> {
+  <span class="kw">return</span> users.<span class="fn">sort</span>((a, b) <span class="op">=></span> a.name.<span class="fn">localeCompare</span>(b.name));
+}, [users]); <span class="cmt">// Only re-sort when users changes</span>
+
+<span class="cmt">// useCallback — stable function reference for child components</span>
+<span class="kw">const</span> handleDelete = <span class="fn">useCallback</span>((id) <span class="op">=></span> {
+  <span class="fn">setUsers</span>(prev <span class="op">=></span> prev.<span class="fn">filter</span>(u <span class="op">=></span> u.id <span class="op">!==</span> id));
+}, []); <span class="cmt">// Empty deps → function never recreated</span>
+
+<span class="cmt">// Pass to React.memo'd child — won't re-render unless id changes</span>
+<span class="kw">const</span> UserRow = React.<span class="fn">memo</span>(({ user, onDelete }) <span class="op">=></span> (
+  <span class="op">&lt;</span>tr<span class="op">&gt;</span>
+    <span class="op">&lt;</span>td<span class="op">&gt;</span>{user.name}<span class="op">&lt;/</span>td<span class="op">&gt;</span>
+    <span class="op">&lt;</span>button onClick={() <span class="op">=></span> <span class="fn">onDelete</span>(user.id)}<span class="op">&gt;</span>Delete<span class="op">&lt;/</span>button<span class="op">&gt;</span>
+  <span class="op">&lt;/</span>tr<span class="op">&gt;</span>
+));</code></pre>
+
+    <h3>6.3 Component Re-rendering</h3>
+    <p>React re-renders a component when: its state changes, its parent re-renders, or its context changes. Key optimization: <strong>push state down</strong> — only the components that need state should have it.</p>
+
+    <div class="callout mistake">
+      <div class="callout-title">❌ Mistake: Wrong useEffect Dependencies</div>
+      <p>Missing dependencies in the dependency array causes stale closures (reads old values). Extra dependencies cause unnecessary re-runs. Always use the ESLint plugin <code>eslint-plugin-react-hooks</code> — it catches this.</p>
+    </div>
+
+    <h3>6.4 Custom Hooks — Real Pattern</h3>
+    <pre data-lang="js"><code><span class="cmt">// hooks/useFetch.js — reusable data fetching</span>
+<span class="kw">function</span> <span class="fn">useFetch</span>(url) {
+  <span class="kw">const</span> [data, setData]       = <span class="fn">useState</span>(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(() <span class="op">=></span> {
+    <span class="kw">const</span> controller = <span class="kw">new</span> <span class="cls">AbortController</span>(); <span class="cmt">// Modern cleanup</span>
+
+    <span class="fn">fetch</span>(url, { signal: controller.signal })
+      .<span class="fn">then</span>(r <span class="op">=></span> r.<span class="fn">json</span>())
+      .<span class="fn">then</span>(setData)
+      .<span class="fn">catch</span>(err <span class="op">=></span> {
+        <span class="kw">if</span> (err.name <span class="op">!==</span> <span class="str">'AbortError'</span>) <span class="fn">setError</span>(err);
+      })
+      .<span class="fn">finally</span>(() <span class="op">=></span> <span class="fn">setLoading</span>(<span class="kw">false</span>));
+
+    <span class="kw">return</span> () <span class="op">=></span> controller.<span class="fn">abort</span>(); <span class="cmt">// Cancel on unmount</span>
+  }, [url]);
+
+  <span class="kw">return</span> { data, loading, error };
+}
+
+<span class="cmt">// Usage:</span>
+<span class="kw">const</span> { data: users, loading } = <span class="fn">useFetch</span>(<span class="str">'/api/users'</span>);</code></pre>
+
+    <h4>Interview Questions — React</h4>
+    <ul class="iq-list">
+      <li>Explain the React component lifecycle using hooks.</li>
+      <li>What causes unnecessary re-renders? How do you fix them?</li>
+      <li>When would you use useCallback vs useMemo?</li>
+      <li>What is the difference between controlled and uncontrolled components?</li>
+      <li>How does React's reconciliation algorithm work? What is the virtual DOM?</li>
+      <li>What is a memory leak in React? How do you prevent it?</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 7 ==================== -->
+  <div class="section" id="s7">
+    <div class="section-label">Section 07</div>
+    <h2>Next.js — <span class="accent">The Right Concepts</span></h2>
+
+    <h3>7.1 SSR vs CSR vs SSG — When to Use What</h3>
+    <table>
+      <tr><th>Type</th><th>What It Does</th><th>Use When</th></tr>
+      <tr><td>CSR (React)</td><td>Browser downloads JS, renders everything client-side</td><td>Dashboards, apps behind login</td></tr>
+      <tr><td>SSR (Next.js)</td><td>Server renders HTML on every request</td><td>Dynamic content, SEO matters, auth</td></tr>
+      <tr><td>SSG (Next.js)</td><td>HTML generated at build time, served as static files</td><td>Blogs, docs, marketing pages</td></tr>
+      <tr><td>ISR (Next.js)</td><td>Static with periodic re-generation</td><td>Product pages, semi-dynamic content</td></tr>
+    </table>
+
+    <h3>7.2 Key Patterns</h3>
+    <pre data-lang="js"><code><span class="cmt">// pages/users/[id].js — SSR + dynamic routing</span>
+<span class="kw">export async function</span> <span class="fn">getServerSideProps</span>(context) {
+  <span class="kw">const</span> { id } = context.params;
+
+  <span class="kw">try</span> {
+    <span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">fetchUser</span>(id);
+    <span class="kw">return</span> { props: { user } };
+  } <span class="kw">catch</span> {
+    <span class="kw">return</span> { notFound: <span class="kw">true</span> }; <span class="cmt">// Shows 404 page</span>
+  }
+}
+
+<span class="cmt">// pages/api/hello.js — API routes (mini serverless functions)</span>
+<span class="kw">export default function</span> <span class="fn">handler</span>(req, res) {
+  <span class="kw">if</span> (req.method <span class="op">===</span> <span class="str">'POST'</span>) {
+    res.<span class="fn">status</span>(<span class="num">201</span>).<span class="fn">json</span>({ message: <span class="str">'Created'</span> });
+  } <span class="kw">else</span> {
+    res.<span class="fn">status</span>(<span class="num">405</span>).<span class="fn">json</span>({ error: <span class="str">'Method not allowed'</span> });
+  }
+}</code></pre>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 When to Choose Next.js</div>
+      <p>Use Next.js when you need SEO (SSR/SSG), API routes alongside frontend, or hybrid rendering. If it's a private dashboard with no SEO concern, plain React (Vite) is simpler and faster to build.</p>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 8 ==================== -->
+  <div class="section" id="s8">
+    <div class="section-label">Section 08</div>
+    <h2>Frontend ↔ <span class="accent">Backend Integration</span></h2>
+
+    <h3>8.1 Fetch API — The Full Picture</h3>
+    <pre data-lang="js"><code><span class="cmt">// api/client.js — centralized API client</span>
+<span class="kw">class</span> <span class="cls">APIClient</span> {
+  <span class="fn">constructor</span>(baseURL) {
+    this.baseURL = baseURL;
+    this.token = <span class="kw">null</span>;
+  }
+
+  <span class="fn">setToken</span>(token) { this.token = token; }
+
+  <span class="kw">async</span> <span class="fn">request</span>(path, options = {}) {
+    <span class="kw">const</span> headers = {
+      <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>,
+      ...(this.token ? { Authorization: <span class="str">`Bearer ${this.token}`</span> } : {}),
+      ...options.headers
+    };
+
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`${this.baseURL}${path}`</span>, {
+      ...options,
+      headers,
+      credentials: <span class="str">'include'</span>, <span class="cmt">// send cookies with request</span>
+      body: options.body ? JSON.<span class="fn">stringify</span>(options.body) : <span class="kw">undefined</span>
+    });
+
+    <span class="kw">if</span> (res.status <span class="op">===</span> <span class="num">401</span>) {
+      <span class="kw">await</span> this.<span class="fn">refreshToken</span>(); <span class="cmt">// Auto-refresh on 401</span>
+      <span class="kw">return</span> this.<span class="fn">request</span>(path, options); <span class="cmt">// Retry once</span>
+    }
+
+    <span class="kw">if</span> (<span class="op">!</span>res.ok) {
+      <span class="kw">const</span> err = <span class="kw">await</span> res.<span class="fn">json</span>();
+      <span class="kw">throw new</span> Error(err.error?.message <span class="op">||</span> <span class="str">'Request failed'</span>);
+    }
+
+    <span class="kw">return</span> res.<span class="fn">json</span>();
+  }
+
+  <span class="fn">get</span>(path)         { <span class="kw">return</span> this.<span class="fn">request</span>(path); }
+  <span class="fn">post</span>(path, body)  { <span class="kw">return</span> this.<span class="fn">request</span>(path, { method: <span class="str">'POST'</span>, body }); }
+  <span class="fn">put</span>(path, body)   { <span class="kw">return</span> this.<span class="fn">request</span>(path, { method: <span class="str">'PUT'</span>, body }); }
+  <span class="fn">delete</span>(path)      { <span class="kw">return</span> this.<span class="fn">request</span>(path, { method: <span class="str">'DELETE'</span> }); }
+
+  <span class="kw">async</span> <span class="fn">refreshToken</span>() {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`${this.baseURL}/auth/refresh`</span>, {
+      method: <span class="str">'POST'</span>,
+      credentials: <span class="str">'include'</span> <span class="cmt">// sends httpOnly cookie</span>
+    });
+    <span class="kw">const</span> { accessToken } = <span class="kw">await</span> res.<span class="fn">json</span>();
+    this.<span class="fn">setToken</span>(accessToken);
+  }
+}
+
+<span class="kw">export const</span> api = <span class="kw">new</span> <span class="cls">APIClient</span>(<span class="str">'https://api.myapp.com'</span>);</code></pre>
+
+    <h3>8.2 Full Login → Protected API Flow</h3>
+    <pre data-lang="js"><code><span class="cmt">// AuthContext.js — global auth state</span>
+<span class="kw">import</span> { createContext, useContext, useState } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> { api } <span class="kw">from</span> <span class="str">'./api/client'</span>;
+
+<span class="kw">const</span> AuthContext = <span class="fn">createContext</span>();
+
+<span class="kw">export function</span> <span class="fn">AuthProvider</span>({ children }) {
+  <span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+  <span class="kw">async function</span> <span class="fn">login</span>(email, password) {
+    <span class="kw">const</span> { accessToken, user } = <span class="kw">await</span> api.<span class="fn">post</span>(<span class="str">'/auth/login'</span>, { email, password });
+    api.<span class="fn">setToken</span>(accessToken);
+    <span class="fn">setUser</span>(user);
+  }
+
+  <span class="kw">async function</span> <span class="fn">logout</span>() {
+    <span class="kw">await</span> api.<span class="fn">post</span>(<span class="str">'/auth/logout'</span>); <span class="cmt">// server clears cookie</span>
+    api.<span class="fn">setToken</span>(<span class="kw">null</span>);
+    <span class="fn">setUser</span>(<span class="kw">null</span>);
+  }
+
+  <span class="kw">return</span> (
+    <span class="op">&lt;</span>AuthContext.Provider value={{ user, login, logout }}<span class="op">&gt;</span>
+      {children}
+    <span class="op">&lt;/</span>AuthContext.Provider<span class="op">&gt;</span>
+  );
+}
+
+<span class="kw">export const</span> useAuth = () <span class="op">=></span> <span class="fn">useContext</span>(AuthContext);</code></pre>
+  </div>
+
+  <!-- ==================== SECTION 9 ==================== -->
+  <div class="section" id="s9">
+    <div class="section-label">Section 09</div>
+    <h2>TypeScript — <span class="accent">Practical Only</span></h2>
+
+    <h3>9.1 Types & Interfaces — The Difference</h3>
+    <p>Use <code>interface</code> for objects/shapes that may be extended. Use <code>type</code> for unions, primitives, and complex compositions.</p>
+    <pre data-lang="ts"><code><span class="cmt">// Types for API responses</span>
+<span class="kw">interface</span> <span class="cls">User</span> {
+  id: <span class="cls">string</span>;
+  email: <span class="cls">string</span>;
+  name: <span class="cls">string</span>;
+  role: <span class="str">'admin'</span> | <span class="str">'user'</span>;  <span class="cmt">// union type as property</span>
+  createdAt: <span class="cls">Date</span>;
+}
+
+<span class="kw">interface</span> <span class="cls">ApiResponse</span>&lt;T&gt; {   <span class="cmt">// Generic — reusable shape</span>
+  success: <span class="cls">boolean</span>;
+  data: T;
+  error?: { message: <span class="cls">string</span> };
+}
+
+<span class="cmt">// Usage:</span>
+<span class="kw">type</span> <span class="cls">UserResponse</span> = <span class="cls">ApiResponse</span>&lt;<span class="cls">User</span>&gt;;
+<span class="kw">type</span> <span class="cls">UsersResponse</span> = <span class="cls">ApiResponse</span>&lt;<span class="cls">User</span>[]&gt;;
+
+<span class="kw">async function</span> <span class="fn">getUser</span>(id: <span class="cls">string</span>): Promise&lt;<span class="cls">User</span>&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> api.<span class="fn">get</span>&lt;<span class="cls">UserResponse</span>&gt;(<span class="str">`/users/${id}`</span>);
+  <span class="kw">return</span> res.data;
+}
+
+<span class="cmt">// Typing React props:</span>
+<span class="kw">interface</span> <span class="cls">ButtonProps</span> {
+  label: <span class="cls">string</span>;
+  onClick: () <span class="op">=></span> <span class="kw">void</span>;
+  variant?: <span class="str">'primary'</span> | <span class="str">'secondary'</span> | <span class="str">'danger'</span>;
+  disabled?: <span class="cls">boolean</span>;
+}
+
+<span class="kw">function</span> <span class="fn">Button</span>({ label, onClick, variant = <span class="str">'primary'</span>, disabled }: <span class="cls">ButtonProps</span>) {
+  <span class="kw">return</span> <span class="op">&lt;</span>button onClick={onClick} disabled={disabled} className={variant}<span class="op">&gt;</span>{label}<span class="op">&lt;/</span>button<span class="op">&gt;</span>;
+}</code></pre>
+  </div>
+
+  <!-- ==================== SECTION 10 ==================== -->
+  <div class="section" id="s10">
+    <div class="section-label">Section 10</div>
+    <h2>Real-World <span class="accent">Problems</span></h2>
+    <div class="section-meta">
+      <span class="meta-tag level-advanced">senior thinking</span>
+    </div>
+
+    <h3>10.1 Race Conditions</h3>
+    <p>When you type quickly in a search bar, multiple API calls fire. If an older call responds after a newer one, you display stale results.</p>
+    <pre data-lang="js"><code><span class="cmt">// Bug: fast typing → older result overwrites newer one</span>
+<span class="fn">useEffect</span>(() <span class="op">=></span> {
+  <span class="fn">fetch</span>(<span class="str">`/api/search?q=${query}`</span>).<span class="fn">then</span>(r <span class="op">=></span> r.<span class="fn">json</span>()).<span class="fn">then</span>(setResults);
+}, [query]);
+
+<span class="cmt">// Fix: AbortController cancels the previous request</span>
+<span class="fn">useEffect</span>(() <span class="op">=></span> {
+  <span class="kw">const</span> controller = <span class="kw">new</span> <span class="cls">AbortController</span>();
+  <span class="fn">fetch</span>(<span class="str">`/api/search?q=${query}`</span>, { signal: controller.signal })
+    .<span class="fn">then</span>(r <span class="op">=></span> r.<span class="fn">json</span>()).<span class="fn">then</span>(setResults)
+    .<span class="fn">catch</span>(err <span class="op">=></span> { <span class="kw">if</span> (err.name <span class="op">!==</span> <span class="str">'AbortError'</span>) <span class="fn">setError</span>(err); });
+  <span class="kw">return</span> () <span class="op">=></span> controller.<span class="fn">abort</span>(); <span class="cmt">// cancel on next render</span>
+}, [query]);</code></pre>
+
+    <h3>10.2 API Retries with Exponential Backoff</h3>
+    <pre data-lang="js"><code><span class="kw">async function</span> <span class="fn">fetchWithRetry</span>(url, options = {}, maxRetries = <span class="num">3</span>) {
+  <span class="kw">for</span> (<span class="kw">let</span> attempt = <span class="num">0</span>; attempt <span class="op">&lt;</span> maxRetries; attempt++) {
+    <span class="kw">try</span> {
+      <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(url, options);
+      <span class="kw">if</span> (res.ok) <span class="kw">return</span> res.<span class="fn">json</span>();
+      <span class="kw">if</span> (res.status <span class="op">&lt;</span> <span class="num">500</span>) <span class="kw">throw new</span> Error(<span class="str">'Client error — no retry'</span>);
+    } <span class="kw">catch</span> (err) {
+      <span class="kw">if</span> (attempt <span class="op">===</span> maxRetries <span class="op">-</span> <span class="num">1</span>) <span class="kw">throw</span> err;
+      <span class="kw">const</span> delay = <span class="num">1000</span> <span class="op">*</span> Math.<span class="fn">pow</span>(<span class="num">2</span>, attempt); <span class="cmt">// 1s, 2s, 4s</span>
+      <span class="kw">await new</span> Promise(resolve <span class="op">=></span> <span class="fn">setTimeout</span>(resolve, delay));
+    }
+  }
+}</code></pre>
+
+    <h3>10.3 Security Basics</h3>
+    <table>
+      <tr><th>Attack</th><th>What It Is</th><th>Prevention</th></tr>
+      <tr><td>XSS</td><td>Injecting malicious scripts into your page</td><td>Never use <code>innerHTML</code>, sanitize inputs, use React (auto-escapes)</td></tr>
+      <tr><td>CSRF</td><td>Tricking users into making requests they didn't intend</td><td>Use <code>SameSite=Strict</code> cookies, CSRF tokens</td></tr>
+      <tr><td>SQL Injection</td><td>Injecting SQL via user input</td><td>Always use parameterized queries, never string concatenation</td></tr>
+      <tr><td>JWT Secret Leak</td><td>Anyone who has your secret can forge tokens</td><td>Never commit secrets to git, use environment variables</td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 11 ==================== -->
+  <div class="section" id="s11">
+    <div class="section-label">Section 11</div>
+    <h2>System Design <span class="accent">Basics</span></h2>
+
+    <h3>11.1 How Frontend Talks to Backend</h3>
+    <p>Browser → DNS lookup → Load Balancer → Web Server → Application Server → Database. Each layer can be a bottleneck.</p>
+
+    <h3>11.2 Caching</h3>
+    <p>The principle: avoid recomputing or re-fetching the same data. Cache it once, serve it many times.</p>
+    <table>
+      <tr><th>Level</th><th>Where</th><th>Example</th></tr>
+      <tr><td>Browser cache</td><td>User's device</td><td>Static assets (CSS/JS/images)</td></tr>
+      <tr><td>CDN cache</td><td>Edge server near user</td><td>Images, static HTML</td></tr>
+      <tr><td>Application cache</td><td>Redis in-memory</td><td>Session data, computed results</td></tr>
+      <tr><td>Database query cache</td><td>DB engine</td><td>Frequent read-only queries</td></tr>
+    </table>
+    <pre data-lang="js"><code><span class="cmt">// Simple in-memory cache (Node.js)</span>
+<span class="kw">const</span> cache = <span class="kw">new</span> Map();
+
+<span class="kw">async function</span> <span class="fn">getUserCached</span>(id) {
+  <span class="kw">if</span> (cache.<span class="fn">has</span>(id)) <span class="kw">return</span> cache.<span class="fn">get</span>(id);
+  <span class="kw">const</span> user = <span class="kw">await</span> db.<span class="fn">findById</span>(id);
+  cache.<span class="fn">set</span>(id, user);
+  <span class="fn">setTimeout</span>(() <span class="op">=></span> cache.<span class="fn">delete</span>(id), <span class="num">60000</span>); <span class="cmt">// expire in 60s</span>
+  <span class="kw">return</span> user;
+}</code></pre>
+
+    <h3>11.3 CDN — Content Delivery Network</h3>
+    <p>A CDN has servers in 200+ cities worldwide. When a user in Mumbai requests your JS file, instead of it coming from a server in the US (high latency), it comes from a CDN node in Mumbai. 10x faster.</p>
+  </div>
+
+  <!-- ==================== SECTION 12 ==================== -->
+  <div class="section" id="s12">
+    <div class="section-label">Section 12</div>
+    <h2>Mini <span class="accent">Projects</span></h2>
+
+    <h3>Project 1: Full Auth System</h3>
+    <p>Build a login/signup system with JWT, protected routes, and refresh tokens.</p>
+    <pre data-lang="text"><code>auth-system/
+├── backend/
+│   ├── server.js         ← HTTP server + router
+│   ├── router.js         ← Route definitions
+│   ├── db.js             ← MongoDB connection
+│   ├── models/
+│   │   └── User.js       ← User schema + bcrypt
+│   ├── routes/
+│   │   ├── auth.js       ← /login, /signup, /refresh, /logout
+│   │   └── user.js       ← /me (protected)
+│   └── middleware/
+│       └── authenticate.js ← JWT verify middleware
+└── frontend/
+    ├── src/
+    │   ├── api/client.js  ← APIClient class
+    │   ├── context/
+    │   │   └── AuthContext.js
+    │   ├── pages/
+    │   │   ├── Login.jsx
+    │   │   ├── Signup.jsx
+    │   │   └── Dashboard.jsx  ← Protected page
+    │   └── components/
+    │       └── ProtectedRoute.jsx</code></pre>
+
+    <h4>Data Flow</h4>
+    <ul class="checklist">
+      <li>User fills signup form → POST /api/auth/signup → hashed password stored in MongoDB</li>
+      <li>User logs in → POST /api/auth/login → server returns accessToken (in response) + refreshToken (as httpOnly cookie)</li>
+      <li>Frontend stores accessToken in React state (not localStorage)</li>
+      <li>Every API call includes Authorization: Bearer &lt;accessToken&gt;</li>
+      <li>When accessToken expires → frontend gets 401 → calls /auth/refresh → gets new accessToken</li>
+      <li>Logout → server deletes refreshToken from DB → clears cookie</li>
+    </ul>
+
+    <h3>Project 2: Dashboard with Live Data</h3>
+    <pre data-lang="text"><code>dashboard-app/
+├── backend/
+│   ├── routes/
+│   │   ├── stats.js    ← /api/stats (protected)
+│   │   └── posts.js    ← /api/posts (CRUD)
+└── frontend/
+    ├── Dashboard.jsx   ← Main page, fetches stats
+    ├── PostList.jsx    ← Paginated post list
+    ├── charts/
+    │   └── UserChart.jsx  ← recharts graph
+    └── hooks/
+        ├── useFetch.js
+        └── usePagination.js</code></pre>
+
+    <h3>Project 3: Multi-User Task Manager</h3>
+    <pre data-lang="text"><code>task-manager/
+├── backend/
+│   ├── models/
+│   │   ├── User.js
+│   │   └── Task.js    ← { title, status, assignedTo, createdBy }
+│   └── routes/
+│       └── tasks.js   ← CRUD, filter by user/status
+└── frontend/
+    ├── pages/
+    │   ├── Board.jsx      ← Kanban-style view
+    │   └── TaskDetail.jsx
+    └── components/
+        ├── TaskCard.jsx
+        └── AssignUser.jsx</code></pre>
+  </div>
+
+  <!-- ==================== SECTION 13 ==================== -->
+  <div class="section" id="s13">
+    <div class="section-label">Section 13</div>
+    <h2>Top 40 <span class="accent">Interview Questions</span></h2>
+
+    <h3>JavaScript (10)</h3>
+    <ul class="iq-list">
+      <li>What is the difference between <code>==</code> and <code>===</code>?</li>
+      <li>Explain closures with a real-world example.</li>
+      <li>What is the event loop? How does it handle async code?</li>
+      <li>What is the difference between Promise.all and Promise.allSettled?</li>
+      <li>What is hoisting? How does it differ for <code>var</code>, <code>let</code>, <code>const</code>, and functions?</li>
+      <li>Implement debounce from scratch.</li>
+      <li>What is the output of: <code>console.log(0.1 + 0.2 === 0.3)</code>? Why?</li>
+      <li>Explain <code>this</code> in arrow functions vs regular functions.</li>
+      <li>What is the prototype chain?</li>
+      <li>What is the difference between <code>null</code>, <code>undefined</code>, and undeclared?</li>
+    </ul>
+
+    <h3>Node.js / Backend (10)</h3>
+    <ul class="iq-list">
+      <li>How does Node.js handle concurrent requests without multiple threads?</li>
+      <li>What is non-blocking I/O? Give an example.</li>
+      <li>What is the difference between <code>require()</code> and <code>import</code>?</li>
+      <li>How would you build a middleware system without Express?</li>
+      <li>What is the difference between <code>process.nextTick()</code> and <code>setImmediate()</code>?</li>
+      <li>How do you parse a request body in Node without Express?</li>
+      <li>What is a stream in Node.js? Why is it useful?</li>
+      <li>How would you handle errors in an async route handler?</li>
+      <li>What is the difference between REST and GraphQL?</li>
+      <li>What HTTP status code would you use if a user doesn't have permission?</li>
+    </ul>
+
+    <h3>React (10)</h3>
+    <ul class="iq-list">
+      <li>Explain the React reconciliation process and virtual DOM.</li>
+      <li>When does <code>useEffect</code> run? How do you control when it runs?</li>
+      <li>What is the stale closure problem in hooks?</li>
+      <li>What is the difference between useMemo and useCallback?</li>
+      <li>How would you share state between sibling components?</li>
+      <li>What causes infinite re-render loops in useEffect?</li>
+      <li>What is React.memo and when should you use it?</li>
+      <li>Explain controlled vs uncontrolled form inputs.</li>
+      <li>How does <code>useContext</code> prevent prop drilling?</li>
+      <li>What is a memory leak in React and how do you prevent it?</li>
+    </ul>
+
+    <h3>Auth / APIs / System (10)</h3>
+    <ul class="iq-list">
+      <li>Explain the JWT structure. Can you decode it? Can you trust the payload without verification?</li>
+      <li>What is the difference between authentication and authorization?</li>
+      <li>Why store refresh tokens in a database?</li>
+      <li>What is CORS and when does it apply?</li>
+      <li>What is XSS? How does React help prevent it?</li>
+      <li>What is CSRF? How do you prevent it with cookies?</li>
+      <li>When would you use SQL vs NoSQL?</li>
+      <li>What is a database index and when should you add one?</li>
+      <li>What is rate limiting and why does every API need it?</li>
+      <li>How would you design a URL shortener system?</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 14 ==================== -->
+  <div class="section" id="s14">
+    <div class="section-label">Section 14</div>
+    <h2>7-Day <span class="accent">Crash Plan</span></h2>
+    <p>This is a focused sprint. Each day = 4–6 hours of learning + building. No distractions.</p>
+
+    <div class="day-grid">
+      <div class="day-card">
+        <div class="day-num">Day 1</div>
+        <h4>JS Foundations</h4>
+        <ul>
+          <li>Closures, hoisting, scope</li>
+          <li>Event loop in depth</li>
+          <li>Promises + async/await</li>
+          <li>Build: counter, memoize fn, debounce</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Day 2</div>
+        <h4>Node.js Server</h4>
+        <ul>
+          <li>http module from scratch</li>
+          <li>Build router + middleware</li>
+          <li>JSON body parsing</li>
+          <li>Build: full REST CRUD API</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Day 3</div>
+        <h4>Auth + Database</h4>
+        <ul>
+          <li>JWT sign/verify from scratch</li>
+          <li>bcrypt password hashing</li>
+          <li>MongoDB connect + CRUD</li>
+          <li>Build: login + signup API</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Day 4</div>
+        <h4>React Core</h4>
+        <ul>
+          <li>useState, useEffect cleanup</li>
+          <li>useMemo, useCallback</li>
+          <li>Custom hooks</li>
+          <li>Build: data fetching UI</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Day 5</div>
+        <h4>Full Stack Integration</h4>
+        <ul>
+          <li>APIClient class</li>
+          <li>AuthContext + protected routes</li>
+          <li>Token refresh flow</li>
+          <li>Build: login → dashboard</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Day 6</div>
+        <h4>TypeScript + Next.js</h4>
+        <ul>
+          <li>Types, interfaces, generics</li>
+          <li>Type API responses</li>
+          <li>SSR vs SSG vs CSR</li>
+          <li>Build: Next.js SSR page</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Day 7</div>
+        <h4>Interview Prep</h4>
+        <ul>
+          <li>All 40 questions + answers</li>
+          <li>Fix gaps from days 1–6</li>
+          <li>Mock interview yourself</li>
+          <li>Polish Project 1 or 2</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout important">
+      <div class="callout-title">⚡ Most Important Rule</div>
+      <p>Build something every single day. Reading without building creates the illusion of understanding. The code you write at 2am after being stuck for 30 minutes is the code you'll remember in every interview.</p>
+    </div>
+
+    <hr>
+
+    <div style="margin-top:3rem; padding:2rem; background: var(--bg3); border-radius:12px; border:1px solid var(--border);">
+      <div class="section-label" style="margin-bottom:0.5rem;">You're ready.</div>
+      <h3 style="margin-top:0.5rem; font-size:22px; border:none;">You now have everything an SDE intern needs.</h3>
+      <p style="color:var(--muted); margin-bottom:1.5rem;">The gap between tutorials and real work is built with these fundamentals. Go build something broken, fix it, and build it again.</p>
+      <ul class="checklist">
+        <li>JS is your foundation — closures, event loop, async/await</li>
+        <li>Node.js without Express makes you dangerous</li>
+        <li>JWT auth is not magic — you understand it now</li>
+        <li>React is a state machine — every re-render has a reason</li>
+        <li>TypeScript adds confidence to your refactors</li>
+        <li>Real-world problems are just fundamentals applied under pressure</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    event.target.closest('.nav-link').classList.add('active');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`[onclick="scrollTo('${id}')"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-10% 0px -80% 0px' });
+
+  document.querySelectorAll('.section, .hero').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
